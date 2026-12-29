@@ -12,8 +12,31 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.tsx'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
+                bunny('Young Serif', {
+                    weights: [400],
+                    fallbacks: ['Georgia', 'serif'],
+                    optimizedFallbacks: false,
+                }),
+                bunny('Andika', {
+                    weights: [400, 700],
+                    fallbacks: ['Verdana', 'sans-serif'],
+                    optimizedFallbacks: false,
+                }),
+                // Yoruba letters such as ẹ, ọ and ṣ. Not preloaded, so they
+                // download only on pages that use them.
+                bunny('Young Serif', {
+                    alias: 'young-serif-extended',
+                    weights: [400],
+                    subsets: ['latin-ext'],
+                    preload: false,
+                    optimizedFallbacks: false,
+                }),
+                bunny('Andika', {
+                    alias: 'andika-extended',
+                    weights: [400, 700],
+                    subsets: ['latin-ext'],
+                    preload: false,
+                    optimizedFallbacks: false,
                 }),
             ],
         }),
